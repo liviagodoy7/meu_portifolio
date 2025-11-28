@@ -1,0 +1,565 @@
+:root {
+  --background-dark: #000;
+  --text-light: #fff;
+  --primary-color: #c21f1f; /* Ciano para destaque */
+  --secondary-color: #1a1a1a; /* Cor de fundo para cards */
+  --border-color: #333;
+}
+
+/* Base e Tipografia */
+body {
+  margin: 0;
+  background: var(--background-dark);
+  color: var(--text-light);
+  font-family: 'Poppins', sans-serif; /* Fonte moderna */
+  line-height: 1.6;
+}
+
+.sec {
+  padding: 100px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  width: 100%;
+  padding: 20px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.95); /* Semi-transparente */
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.btn-link {
+  color: var(--primary-color);
+  text-decoration: none;
+  border: 1px solid var(--primary-color);
+  padding: 8px 20px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.btn-link:hover {
+  background: var(--primary-color);
+  color: var(--background-dark);
+}
+
+/* Títulos */
+.big-title {
+  font-size: 4.5rem;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.title {
+  font-size: 3rem;
+  margin-bottom: 50px;
+  text-align: center;
+  color: var(--primary-color);
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 16px;
+  border: 1px solid var(--primary-color);
+  border-radius: 50px;
+  font-size: .8rem;
+  color: var(--primary-color);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Imagens */
+.oval-img {
+  width: 250px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 50% / 40%;
+  box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.oval-img:hover {
+    transform: translateY(-5px);
+}
+
+/* ------------------ */
+/* SEÇÃO HERO (CAPA) - REDESIGN */
+/* ------------------ */
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 180px;
+  min-height: 800px; /* Altura mínima para o Hero */
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-background-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0.2; /* Torna a imagem de fundo sutil */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 60%;
+}
+
+/* ------------------ */
+/* SEÇÃO QUEM */
+/* ------------------ */
+
+.quem-flex {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 60px;
+}
+
+.quem-text {
+  max-width: 50%;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.quem-imgs {
+  display: flex;
+  gap: 30px;
+}
+
+/* ------------------ */
+/* SEÇÃO FORMAÇÃO (Cards) */
+/* ------------------ */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.form-card {
+  background: var(--secondary-color);
+  padding: 30px;
+  border-radius: 10px;
+  border-left: 3px solid var(--primary-color);
+  transition: all 0.3s ease;
+}
+
+.form-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 255, 255, 0.1);
+}
+
+.form-card h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+/* ------------------ */
+/* SEÇÃO ARTE (Grid) */
+/* ------------------ */
+
+.arte-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  text-align: center;
+}
+
+.arte-card {
+  background: var(--secondary-color);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.arte-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+/* ------------------ */
+/* SEÇÃO CONTRATAR (Detalhes em Lista) */
+/* ------------------ */
+
+.lista {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.item-lista {
+  background: var(--secondary-color);
+  padding: 20px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  transition: background 0.3s ease;
+}
+
+.item-lista:hover {
+    background: #252525;
+}
+
+.item-lista i {
+    color: var(--primary-color);
+    margin-right: 15px;
+    font-size: 1.2rem;
+}
+
+/* ------------------ */
+/* SEÇÃO PILARES (Ícones e Destaque) */
+/* ------------------ */
+
+.pilar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  text-align: center;
+}
+
+.pilar-card {
+    padding: 30px;
+    background: var(--secondary-color);
+    border-radius: 10px;
+}
+
+.pilar-card i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+/* ------------------ */
+/* SEÇÃO CONTATO */
+/* ------------------ */
+
+.contato-grid {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  text-align: center;
+  padding: 50px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.contato-item h3 {
+    color: var(--primary-color);
+}
+
+/* ------------------ */
+/* RESPONSIVIDADE TOTAL (MOBILE-FIRST) */
+/* ------------------ */
+
+@media (max-width: 992px) {
+  .sec {
+    padding: 80px 40px;
+  }
+
+  .header {
+    padding: 20px 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sec {
+    padding: 60px 20px;
+  }
+
+  .header {
+    padding: 15px 20px;
+  }
+
+  /* Títulos */
+  .big-title {
+    font-size: 3rem;
+  }
+
+  .title {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+  }
+
+  /* HERO */
+  .hero {
+    flex-direction: column; /* Pilha verticalmente */
+    text-align: center;
+    padding-top: 100px;
+    min-height: 600px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+  
+  /* QUEM */
+  .quem-flex {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .quem-text {
+    max-width: 100%;
+    order: 2; /* Coloca o texto abaixo das imagens */
+  }
+
+  .quem-imgs {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    order: 1;
+  }
+
+  .oval-img {
+    width: 200px; 
+    height: 250px;
+    box-shadow: 0 5px 20px rgba(0, 255, 255, 0.2);
+  }
+
+  /* FORMAÇÃO e ARTE (já usam grid auto-fit, então se ajustam bem) */
+  .form-grid,
+  .arte-grid {
+    grid-template-columns: 1fr; /* Força 1 coluna no celular */
+  }
+
+  /* CONTRATAR */
+  .lista {
+    grid-template-columns: 1fr; /* 1 coluna */
+    gap: 15px;
+  }
+
+  /* PILARES */
+  .pilar-grid {
+    grid-template-columns: 1fr; /* 1 coluna */
+    gap: 30px;
+  }
+
+  /* CONTATO */
+  .contato-grid {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+/* ------------------ */
+/* SEÇÃO PROJETOS (Substitui a seção Pilares) */
+/* ------------------ */
+
+.projetos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  text-align: center;
+}
+
+.projeto-card {
+  background: var(--secondary-color);
+  padding: 30px 20px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.projeto-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 255, 255, 0.15);
+}
+
+.projeto-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-color);
+}
+
+.projeto-card h3 {
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+}
+
+.projeto-card p {
+  margin-bottom: 20px;
+  flex-grow: 1;
+  color: #ccc;
+}
+
+.projeto-card .btn-link {
+  margin-top: auto;
+  padding: 10px 25px;
+  font-size: 0.9rem;
+}
+
+/* Responsividade para Projetos */
+@media (max-width: 768px) {
+  .projetos-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .projeto-card {
+    padding: 25px 15px;
+  }
+  
+  .projeto-img {
+    height: 180px;
+  }
+}
+
+/* ------------------ */
+/* SEÇÃO PROJETOS (Substitui a seção Pilares) */
+/* ------------------ */
+
+.projetos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+  text-align: center;
+}
+
+.projeto-card {
+  background: var(--secondary-color);
+  padding: 30px 20px;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid var(--border-color);
+}
+
+.projeto-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(194, 31, 31, 0.2);
+  border-color: var(--primary-color);
+}
+
+.projeto-img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  border: 2px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.projeto-card:hover .projeto-img {
+  border-color: var(--primary-color);
+  transform: scale(1.05);
+}
+
+.projeto-card h3 {
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.projeto-card p {
+  margin-bottom: 25px;
+  flex-grow: 1;
+  color: #ccc;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.projeto-card .btn-link {
+  margin-top: auto;
+  padding: 12px 30px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.projeto-card .btn-link:hover {
+  background: var(--primary-color);
+  color: var(--background-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(194, 31, 31, 0.3);
+}
+
+/* Responsividade para Projetos */
+@media (max-width: 768px) {
+  .projetos-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .projeto-card {
+    padding: 25px 15px;
+  }
+  
+  .projeto-img {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .projeto-card h3 {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .projeto-img {
+    width: 180px;
+    height: 180px;
+  }
+  
+  .projeto-card {
+    padding: 20px 15px;
+  }
+}
+/* ------------------ */
+/* SEÇÃO CONTATO - LINKS */
+/* ------------------ */
+
+.contato-item a {
+  color: var(--text-light);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.contato-item a:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+.contato-item p {
+  color: var(--text-light);
+  margin: 0;
+  font-size: 1rem;
+}
